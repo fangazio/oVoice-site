@@ -1,12 +1,3 @@
-# oVoice · Windows 本地 AI 语音工作站
-
-> **V1.0.3** · 基于 [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) 构建的 **Windows x64 桌面 AI 语音工作站**。  
-> 支持**声音设计、可控克隆、极致克隆、批量合成、音色资产与模型全生命周期管理**——本地引擎数据不出本机、完全离线可用；亦可在设置中一键切换 **OpenAI 兼容云端 API** 轻量合成。
-
-> 上游 VoxCPM 原始文档见 [`README.md`](./README.md) / [`README_zh.md`](./README_zh.md)；本仓库核心代码分布在 `backend/`、`apps/desktop/`、`scripts/ovoice/`、`website/` 与推理适配层 `src/voxcpm/`。
-
----
-
 ## 系统架构
 
 ```
