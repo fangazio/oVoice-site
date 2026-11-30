@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0e12">
   <title>oVoice — AI 语音工作站</title>
-  <meta name="description" content="oVoice 是 Windows 本地 AI 语音工作站，支持声音设计、可控克隆、极致克隆与批量合成。支持本地 VoxCPM 模型与 OpenAI 兼容云端 API。下载 V1.0.4。">
+  <meta name="description" content="oVoice 是 Windows 本地 AI 语音工作站，支持声音设计、可控克隆、极致克隆与批量合成。V2.0.1 全新升级自然口语停顿、微情绪预设、双长段续写与双音频克隆，支持本地 VoxCPM 模型与 OpenAI 兼容云端 API。">
   <meta property="og:title" content="oVoice — AI 语音工作站">
-  <meta property="og:description" content="声音设计、可控克隆、极致克隆与语音合成。支持本地离线模型与云端 API 双引擎。">
+  <meta property="og:description" content="声音设计、可控克隆、极致克隆与自然口语合成。支持本地离线模型与云端 API 双引擎。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="assets/style.css?v=20261129">
+  <link rel="stylesheet" href="assets/style.css?v=20261130">
   <script src="config.js" defer></script>
-  <script src="assets/app.js?v=20261129" defer></script>
+  <script src="assets/app.js?v=20261130" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -36,10 +36,10 @@
       <div class="hero-copy">
         <div class="hero-badge">
           <span class="hero-badge-dot" aria-hidden="true"></span>
-          <span>V1.0.4 · Windows x64 · 本地与云端双引擎</span>
+          <span>V2.0.1 · Windows x64 · 拟真韵律与双引擎</span>
         </div>
         <h1 id="product-title">AI 语音工作站</h1>
-        <p class="hero-description">声音设计、可控克隆与极致克隆。<br>本地离线推理数据不出本机，亦可按需切换 OpenAI 兼容云端 API。</p>
+        <p class="hero-description">声音设计、可控克隆与极致克隆。<br>支持自然口语停顿、微情绪与双长段续写；本地离线推理数据不出本机，亦可切换 OpenAI 兼容云端 API。</p>
         <div class="hero-actions">
           <a class="button primary" href="#download">
             下载 Windows 版
@@ -47,7 +47,7 @@
           </a>
           <a class="button ghost" href="guide.html">查看安装与激活说明</a>
         </div>
-        <p class="hero-subnote">V1.x 单机永久离线激活 · 安装包 16.40 MB（内置校验版 uv，不含运行时与模型权重）</p>
+        <p class="hero-subnote">单机永久离线激活 · 安装包 16.41 MB（内置校验版 uv，不含运行时与模型权重）</p>
       </div>
 
       <figure class="studio-window" aria-labelledby="preview-caption">
@@ -162,31 +162,31 @@
     <section class="section container" id="workflow" aria-labelledby="workflow-title">
       <div class="section-header">
         <div>
-          <p class="section-eyebrow">BUILT FOR PRODUCTION · V1.0.4</p>
-          <h2 id="workflow-title">面向真实创作的桌面工程细节</h2>
+          <p class="section-eyebrow">BUILT FOR PRODUCTION · V2.0.1</p>
+          <h2 id="workflow-title">面向真人质感的拟真韵律与内核升级</h2>
         </div>
-        <p class="section-lead">不只封装推理，更聚焦加载耗时、显存礼让、素材管理与本机数据安全。</p>
+        <p class="section-lead">不止音色克隆，更聚焦口语停顿、微情绪起伏、整段流畅度与本机显存礼让。</p>
       </div>
       <div class="bento-grid">
         <article class="bento-card">
-          <span class="bento-index">01 · 推理加速</span>
-          <h3>冷加载与连续合成大幅提速</h3>
-          <p>采用元骨架加载跳过冗余参数初始化，融合底层归一化算子并优化自回归推理循环；相同参考音频在连续与批量克隆中自动复用 CPU 特征缓存，降低峰值显存且不牺牲音质。</p>
+          <span class="bento-index">01 · V2.0.1 拟真韵律</span>
+          <h3>自然口语停顿、微情绪与双音频克隆</h3>
+          <p>保留儿化音与破折号停顿，支持 [短停]/[停顿]/[换气] 与空行停顿；长文双长段上下文续写衔接气口，可控克隆提供 5 档微情绪预设，极致克隆支持音色与语气双音频分离控制。</p>
         </article>
         <article class="bento-card">
-          <span class="bento-index">02 · 显存礼让</span>
-          <h3>分阶段资源调度与自动释放</h3>
-          <p>下载和选择模型绝不预占显存。支持「桌面流畅优先」与「生成速度优先」两种策略，默认在队列完成后立即卸载模型，有任务执行时安全锁定防误释。</p>
+          <span class="bento-index">02 · 内核与推理加速</span>
+          <h3>整段解码、坏例自愈与高步数精修</h3>
+          <p>离线整段连续 VAE 解码并恢复坏例自动重试，内置停止头迟滞防早停、参考音频 VAD 静音裁剪与按需智能降噪；提供 10/24/40 步预设、Midpoint 精修与尾部柔化，融合推理投影加速。</p>
         </article>
         <article class="bento-card">
-          <span class="bento-index">03 · 资产工作流</span>
-          <h3>音色库、批量队列与原生导出</h3>
-          <p>音色库保留完整参考音频并自动生成最长 5 秒独立试听；批量任务支持按空行/行/句切分长文、失败重试与 ZIP 打包；历史记录支持多选删除与系统弹窗另存。</p>
+          <span class="bento-index">03 · 显存礼让与资产</span>
+          <h3>分阶段调度、音色库与批量队列</h3>
+          <p>下载和选择模型绝不预占显存，任务结束默认立即释放；音色库保留完整参考并生成 5 秒试听，批量队列支持长文切分、失败重试与 ZIP 导出，历史记录支持多选与系统弹窗另存。</p>
         </article>
         <article class="bento-card">
-          <span class="bento-index">04 · V1.0.4 安全加固</span>
-          <h3>本地隔离、DPAPI 加密与离线激活</h3>
-          <p>原生 SMBIOS 离线验签、匿名管道传递会话令牌、严格 CSP 与受管目录白名单，云端 API Key 使用 Windows DPAPI 加密落盘；安装包内置校验版 uv，国内环境安装运行时更稳。</p>
+          <span class="bento-index">04 · 安全与离线激活</span>
+          <h3>本地隔离、DPAPI 加密与永久授权</h3>
+          <p>原生 SMBIOS 离线验签、匿名管道会话令牌、严格 CSP 与受管目录白名单，云端 API Key 经 Windows DPAPI 加密落盘；安装包内置校验版 uv，原已激活用户升级 V2.0.1 无需重新激活。</p>
         </article>
       </div>
     </section>
@@ -229,16 +229,16 @@
           <div>
             <p class="section-eyebrow">WINDOWS INSTALLER</p>
             <h2 id="download-title">下载 oVoice</h2>
-            <p class="download-meta">V1.0.4 <span>·</span> Windows 10/11 x64 <span>·</span> 16.40 MB</p>
+            <p class="download-meta">V2.0.1 <span>·</span> Windows 10/11 x64 <span>·</span> 16.41 MB</p>
           </div>
-          <a class="button primary" id="installer-download" href="downloads/oVoice_1.0.4_x64-setup.exe" download>
+          <a class="button primary" id="installer-download" href="downloads/oVoice_2.0.1_x64-setup.exe" download>
             下载 Windows 安装包
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
           </a>
         </div>
 
         <div class="checksum-bar">
-          <span class="checksum-code"><strong>SHA-256</strong><span id="sha256-value">18e316442fbd7a92f389c1b8ae102eae46271ffb61784939076ad4c59beb5eb9</span></span>
+          <span class="checksum-code"><strong>SHA-256</strong><span id="sha256-value">fd9097b904b4734795bc67f339407cffc110015ba71d36cfcf843f4028682806</span></span>
           <button type="button" class="copy-hash-btn" id="copy-sha256">复制哈希</button>
         </div>
 

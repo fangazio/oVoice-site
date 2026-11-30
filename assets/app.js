@@ -17,19 +17,19 @@
       tempo: 1.0,
     },
     clone: {
-      label: '参考音色 + 表达指令',
-      tag: '保留音色 · 可调情绪与语速',
-      text: '保留参考音色，自然地讲述。\n让这一句更轻快，带一点期待。',
-      meta: ['模式：可控克隆', '输入：参考音频 + 风格指令', '特征缓存：自动复用'],
+      label: '参考音色 + 微情绪预设',
+      tag: '保留音色 · 自然口语起伏',
+      text: '保留参考音色，自然地讲述。[短停]\n让这一句更轻快，带一点期待。',
+      meta: ['模式：可控克隆', '微情绪预设 + 低 CFG 联动', '双长段上下文续写'],
       durationSec: 9,
       seed: 1.95,
       tempo: 1.35,
     },
     ultimate: {
-      label: '参考音频 + 对应文本',
-      tag: '音频续写 · 细节高度还原',
+      label: '音色参考 + 语气续写音频',
+      tag: '双音频续写 · 细节与气口高度还原',
       text: '每一种声音，都有自己的故事。\n让新的文字，延续熟悉的音色。',
-      meta: ['模式：极致克隆', '输入：参考音频 + SenseVoice 转写', '降噪编码：按需缓存'],
+      meta: ['模式：极致克隆', '支持音色 + 语气双音频', '按需降噪 · 保留气口'],
       durationSec: 14,
       seed: 3.25,
       tempo: 0.88,
@@ -350,7 +350,7 @@
   const feedbackEl = document.querySelector('#download-feedback');
   if (downloadBtn && feedbackEl) {
     downloadBtn.addEventListener('click', () => {
-      feedbackEl.textContent = '已开始下载 V1.0.4 Windows 安装包，请在浏览器下载列表中查看。';
+      feedbackEl.textContent = '已开始下载 V2.0.1 Windows 安装包，请在浏览器下载列表中查看。';
     });
   }
 
