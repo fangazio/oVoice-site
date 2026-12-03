@@ -1,53 +1,53 @@
-## 系统架构
+## System Architecture
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │  Desktop UI  ·  Tauri 2 + React 19 + TypeScript + Tailwind 4         │
-│  语音创作 / 音色库 / 批量任务 / 历史记录 / 模型管理 / 设置 / 离线激活    │
+│  Studio / Voice Library / Batch / History / Models / Settings / Auth │
 └───────────────────────────────┬──────────────────────────────────────┘
-              127.0.0.1 随机端口 + 启动期随机令牌 (HTTP + SSE)
+           127.0.0.1 random port + startup random token (HTTP + SSE)
 ┌───────────────────────────────┴──────────────────────────────────────┐
 │  Application Services  ·  Python 3.11 + FastAPI + SQLAlchemy/SQLite  │
-│  TTS 队列 · 分阶段资源调度 · 模型缓存 · 音色试听 · 历史管理 · 离线验签   │
+│  TTS Queue · Staged Scheduling · Cache · Preview · History · License │
 └───────────────────────────────┬──────────────────────────────────────┘
 ┌───────────────────────────────┴──────────────────────────────────────┐
 │  Dual Inference Provider                                             │
-│  1) 本地引擎: VoxCPM2 / 1.5 / 0.5B + SenseVoice ASR + ZipEnhancer     │
-│  2) 云端 API: OpenAI 兼容语音合成接口（零本地权重、无需独立显卡）        │
-│  3) 开发引擎: MockEngine（无模型权重全流程调试）                        │
+│  1) Local Engine: VoxCPM2/1.5/0.5B + SenseVoice ASR + ZipEnhancer    │
+│  2) Cloud API: OpenAI-compatible TTS (zero local weights, no GPU)    │
+│  3) Dev Engine: MockEngine (full pipeline testing without weights)   │
 └───────────────────────────────┬──────────────────────────────────────┘
-              本地存储  SQLite · 音频 · 音色 · 模型缓存 · 日志
+        Local Storage  SQLite · Audio · Voices · Model Cache · Logs
 ```
 
 ---
 
-## 核心功能一览
+## Core Features
 
-| 模块 | 说明 |
+| Module | Description |
 | --- | --- |
-| **语音创作工作台** | 统一支持**声音设计 / 可控克隆 / 极致克隆**三模式，参数面板、种子复现、SSE 实时进度与 WaveSurfer 波形试听 |
-| **双引擎切换** | 「设置 → AI Provider」可在**本地 VoxCPM 引擎**与 **OpenAI 兼容云端 API** 间自由切换（API 模式为纯语音合成，不支持克隆或自动转写） |
-| **音色资产库** | 上传/历史导入、标签与分类检索、自动转写；保留完整克隆用参考音频，并独立生成最长 5 秒的 `preview.wav` 试听文件 |
-| **批量合成队列** | 长文本按空行 / 行 / 句切分、顺序队列执行、失败项一键重试、原子写入 ZIP 打包导出 |
-| **历史记录与原生导出** | SQL 筛选分页、多选批量删除（数据库异常自动回滚暂存文件）、系统原生保存弹窗与孤立音频恢复 |
-| **模型与显存管理** | VoxCPM2 / 1.5 / 0.5B 及辅助模型（SenseVoiceSmall / ZipEnhancer）手动下载与本地导入；选择模型不预占显存，任务结束默认立即释放显存并支持自动恢复 |
-| **分阶段资源调度** | 按实时 CPU / 内存 / 显存预算分配阶段设备；支持**桌面流畅优先**与**生成速度优先**两种策略，不以裁剪音频或降低采样质量换取速度 |
-| **离线永久授权（V1.x）** | 基于 Ed25519 的单机离线激活（机器码 `OVMC1-…` → 激活码 `OV1.…`），安装包仅内置验签公钥，全程不联网验签 |
-| **静态官网与部署包** | `website/` 提供与桌面端统一的暗色响应式静态官网（320px–2560px，含实时声波/VU 动效与 SHA-256 校验），可一键打包部署至宝塔 Nginx 或 GitHub Pages |
+| **Voice Studio** | Unified interface for **Voice Design / Controllable Cloning / Ultimate Cloning**, with parameter controls, seed reproducibility, real-time SSE progress, and WaveSurfer waveform playback |
+| **Dual-Engine Switching** | Switch freely between the **local VoxCPM engine** and **OpenAI-compatible cloud APIs** in "Settings → AI Provider" (API mode provides pure TTS only, without cloning or auto-transcription) |
+| **Voice Asset Library** | Upload or import from history, filter by tags and categories, and run auto-transcription; retains full reference audio for cloning while generating a separate `preview.wav` clip of up to 5 seconds |
+| **Batch Synthesis Queue** | Splits long text by blank lines, lines, or sentences; executes sequentially in a queue with one-click retry for failed items and atomic ZIP export |
+| **History & Native Export** | SQL-backed filtering and pagination, multi-select batch deletion (automatic rollback of staged files on database errors), native OS save dialog, and orphan audio recovery |
+| **Model & VRAM Management** | Manual download and local import for VoxCPM2 / 1.5 / 0.5B and auxiliary models (SenseVoiceSmall / ZipEnhancer); selecting a model does not pre-allocate VRAM, and VRAM is released automatically when tasks finish with auto-recovery on the next run |
+| **Staged Resource Scheduling** | Assigns per-stage devices based on live CPU, RAM, and VRAM budgets; supports **Desktop Smoothness Priority** and **Generation Speed Priority** without cropping audio or reducing sampling quality |
+| **Offline Perpetual License (V1.x)** | Ed25519-based single-machine offline activation (machine code `OVMC1-…` → activation code `OV1.…`); the installer embeds only the verification public key and validates fully offline |
+| **Static Website & Deployment Bundle** | `website/` provides a dark responsive static site matching the desktop UI (320px–2560px, with live waveform/VU animations and SHA-256 verification), ready to package in one step for Baota Nginx or GitHub Pages |
 
-### 三种本地生成模式
+### Three Local Generation Modes
 
-| 模式 | 输入 | 提示构造 |
+| Mode | Input | Prompt Construction |
 | --- | --- | --- |
-| **声音设计** | 目标文本 + 音色描述（性别/年龄/情绪/语速/方言） | `(控制描述)目标文本`，无需参考音频（需 VoxCPM2） |
-| **可控克隆** | 参考音频 + 可选风格控制指令 | `(控制描述)目标文本` + `reference_wav_path` |
-| **极致克隆** | 参考音频 + 转写文本（可由 SenseVoiceSmall 自动识别） | `prompt_wav_path` + `prompt_text`（控制指令禁用） |
+| **Voice Design** | Target text + voice description (gender / age / emotion / speed / dialect) | `(control description)target text`, no reference audio needed (requires VoxCPM2) |
+| **Controllable Cloning** | Reference audio + optional style control instruction | `(control description)target text` + `reference_wav_path` |
+| **Ultimate Cloning** | Reference audio + transcript (auto-transcribable via SenseVoiceSmall) | `prompt_wav_path` + `prompt_text` (control instruction disabled) |
 
 ---
 
-## 安全与合规
+## Security & Compliance
 
-- **本机数据边界**：本地推理时参考录音、生成音频、数据库与模型权重全部保存在本地数据目录，不上传至任何外部服务器；使用第三方 API 时请求仅发往用户自行配置的服务地址。
-- **本地接口隔离**：后端仅监听回环地址 `127.0.0.1`，配合每次启动随机生成的会话令牌，未携带合法令牌的请求直接返回 `401`。
-- **声音克隆合规**：声音克隆仅限用于本人或已获得明确授权的声音；公开发布合成内容时请遵守当地法律法规并进行 AI 生成标识。
-- **开源许可**：上游推理引擎 [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) 采用 Apache-2.0 协议，详见 [`LICENSE`](./LICENSE)。
+- **Local Data Boundary**: During local inference, all reference recordings, generated audio, databases, and model weights remain inside the local data directory and are never uploaded to external servers; when using a third-party API, requests go strictly to the endpoint configured by the user.
+- **Local Interface Isolation**: The backend binds only to loopback address `127.0.0.1` with a fresh random session token on every startup; any request without a valid token is rejected with `401`.
+- **Voice Cloning Compliance**: Voice cloning must only be used for your own voice or voices with explicit authorization; comply with local laws and label AI-generated content when publishing synthesized audio.
+- **Open-Source License**: The upstream inference engine [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) is released under the Apache-2.0 license; see [`LICENSE`](./LICENSE) for details.
