@@ -1,11 +1,11 @@
 {
   "product": "oVoice",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "platform": "windows-x64",
-  "file": "oVoice_2.0.1_x64-setup.exe",
-  "bytes": 17209600,
-  "sha256": "fd9097b904b4734795bc67f339407cffc110015ba71d36cfcf843f4028682806",
-  "download": "downloads/oVoice_2.0.1_x64-setup.exe",
+  "file": "oVoice_2.0.2_x64-setup.exe",
+  "bytes": 17217705,
+  "sha256": "003a2c3dc0fe6de93d58aac357f3c74c168172561012ac4281ec00864304a11c",
+  "download": "downloads/oVoice_2.0.2_x64-setup.exe",
   "includes_models": false,
   "includes_local_runtime": false,
   "activation_required": true

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0e12">
   <title>使用说明 — oVoice</title>
-  <meta name="description" content="oVoice V2.0.1 安装、离线激活、自然口语韵律与本地模型使用说明。">
+  <meta name="description" content="oVoice V2.0.2 安装、离线激活、句内导演标签、自然口语韵律与本地模型使用说明。">
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="assets/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/style.css?v=20261203">
 </head>
 <body>
   <header class="header">
@@ -28,7 +28,7 @@
     <h1>使用说明</h1>
     <p>oVoice 是支持本地模型与云端 API 双引擎的 Windows x64 AI 语音工作站。官网提供应用安装器；本地模式需另行准备推理运行时和模型，API 模式无需本地语音模型。</p>
     <div class="doc-note">
-      <p><strong>版本与授权提示：</strong>当前发布版本为 V2.0.1（升级自然口语停顿、双长段续写、微情绪预设、双音频极致克隆、整段解码坏例自愈与内核加速，并补充直观的声音渲染说明）。安装包不包含模型；原有已激活用户升级 V2.0.1 无需重新激活。</p>
+      <p><strong>版本与授权提示：</strong>当前发布版本为 V2.0.2（全新升级句内动态导演标签、同源房间底噪停顿与交叉淡化拼接、跨段响度均衡、显式同音替读，延续双长段续写、微情绪预设、双音频极致克隆与整段解码坏例自愈）。安装包不包含模型；原有已激活用户升级 V2.0.2 无需重新激活。</p>
     </div>
 
     <h2>安装与激活</h2>
@@ -54,7 +54,7 @@
     <h2>开始创作</h2>
     <ul>
       <li><strong>声音设计：</strong>输入目标文本与音色描述，搭配微情绪预设探索自然口语声音。</li>
-      <li><strong>可控克隆：</strong>提供已获授权的参考音频，支持自然聊天、轻微笑意、播客讲述等微情绪预设与低 CFG 联动，并可用 <code>[短停]</code> / <code>[停顿]</code> / <code>[换气]</code> 和空行控制气口。</li>
+      <li><strong>可控克隆：</strong>提供已获授权的参考音频，支持自然聊天、轻微笑意、播客讲述等微情绪预设与低 CFG 联动；正文支持 <code>[短停]</code> / <code>[停顿]</code> / <code>[换气]</code> 与空行控制气口，并可用 <code>[轻声]</code> / <code>[笑意]</code> / <code>[语气:…]</code> / <code>[恢复]</code> 在单次合成内动态切换语气，支持 <code>{原词=替读}</code> 显式多音字替读。</li>
       <li><strong>极致克隆：</strong>支持单音频续写与双音频分离控制（上方锁定目标音色，下方可选自然口语切片驱动语气），开启按需降噪可在干净干声上保留真实呼吸细节。</li>
       <li><strong>精修渲染与批量生成：</strong>支持长文双长段续写、10/24/40 步快捷档、Euler 标准 / Midpoint 精修与尾部柔化去金属感；离线整段解码自动启用坏例重采，批量任务自动复用特征与底噪检测缓存。</li>
     </ul>
@@ -73,7 +73,7 @@
     <h2>声音使用边界</h2>
     <p>请只克隆本人或已取得明确授权的声音，不用于冒充、欺诈或侵权。发布合成内容时请遵守适用要求并进行必要标识。</p>
 
-    <a class="button primary" href="index.html#download">前往下载 V2.0.1 →</a>
+    <a class="button primary" href="index.html#download">前往下载 V2.0.2 →</a>
   </main>
 
   <footer class="footer container">

@@ -350,7 +350,7 @@
   const feedbackEl = document.querySelector('#download-feedback');
   if (downloadBtn && feedbackEl) {
     downloadBtn.addEventListener('click', () => {
-      feedbackEl.textContent = '已开始下载 V2.0.1 Windows 安装包，请在浏览器下载列表中查看。';
+      feedbackEl.textContent = '已开始下载 V2.0.2 Windows 安装包，请在浏览器下载列表中查看。';
     });
   }
 
